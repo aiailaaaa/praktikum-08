@@ -1,0 +1,40 @@
+test_latihan3.php
+
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/src/Student.php';
+
+class IncompatibleStudent extends Student {
+    public function getType(): string {
+        return 'incompatible';
+    }
+
+    // Signature diubah (menambah parameter wajib & return type berbeda dari Student::calculateFee(): float)
+    public function calculateFee(float $tax): int {
+        return (int)($this->baseFee + $tax);
+    }
+}
+
+
+
+
+test_latihan4.php
+
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/src/Student.php';
+
+class OverrideFinalStudent extends Student {
+    public function getType(): string {
+        return 'override_final';
+    }
+
+    public function calculateFee(): float {
+        return $this->baseFee;
+    }
+
+    // Mencoba override method yang dikunci dengan keyword 'final' di Student.php
+    public function getId(): string {
+        return 'NEW-' . $this->id;
+    }
+}
